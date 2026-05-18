@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD de Peliculas</title>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.esm.js"></script>
+    <script nomodule src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ionic/core/css/ionic.bundle.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <!-- Make sure you put this AFTER Leaflet's CSS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <style>
+        #map {height: 100%;}
+    </style>
+
+</head>
+
+<body>
+    <ion-app>
+
+        <!-- COMPONENTE DE RUTEO -->
+
+        <ion-router id="ruteo">
+            <ion-route url="/" component="page-home"></ion-route>
+            <ion-route url="/registro" component="page-registro"></ion-route>
+            <ion-route url="/login" component="page-login"></ion-route>
+            <ion-route url="/agregarPelicula" component="page-agregarPelicula"></ion-route>
+            <ion-route url="/listarPelicula" component="page-listarPelicula"></ion-route>
+            <ion-route url="/mapa" component="page-mapa"></ion-route>
+            <ion-route url="/estadisticas" component="page-estadisticas"></ion-route>
+        </ion-router>
+        <ion-nav></ion-nav>
+
+
+        <!-- MENU -->
+
+        <ion-menu side="start" menu-id="first" content-id="main" id="menu">
+            <ion-header>
+                <ion-toolbar color="primary">
+                    <ion-title>MENU</ion-title>
+                </ion-toolbar>
+            </ion-header>
+            <ion-content>
+                <ion-list id="menu-opciones"></ion-list>
+            </ion-content>
+        </ion-menu>
+        <div id="main"></div>
+
+
+        <!-- PANTALLAS -->
+
+        <!-- HOME -->
+
+        <page-home class="ion-page" id="pantalla-home">
+            <ion-header>
+                <ion-toolbar>
+                    <ion-buttons slot="start">
+                        <ion-menu-button></ion-menu-button>
+                    </ion-buttons>
+                    <ion-title>HOME</ion-title>
+                </ion-toolbar>
+            </ion-header>
+
+            <ion-content>
+                <ion-label>Pantalla de home</ion-label>
+            </ion-content>
+        </page-home>
+
+        <!-- REGISTRAR USUARIO  -->
+
+        <page-registro class="ion-page" id="pantalla-registro">
+            <ion-header>
+                <ion-toolbar>
+                    <ion-buttons slot="start">
+                        <ion-menu-button></ion-menu-button>
+                    </ion-buttons>
+                    <ion-title>Registro</ion-title>
+                </ion-toolbar>
+            </ion-header>
+
+            <ion-content>
+                <ion-item>
+                    <ion-input id="txtRegistroUsuario" label="Usuario" label-placement="floating"
+                        placeholder="ingrese su nombre de usuario"></ion-input>
+                </ion-item>
+                <ion-item>
+                    <ion-input type="password" id="txtRegistroPassword" label="Password" label-placement="floating"
+                        placeholder="ingrese su password"></ion-input>
+                </ion-item>
+                <ion-item>
+                    <ion-select label="Pais" label-placement="floating" id="selRegistroPais">
+                        <ion-select-option value=""> </ion-select-option>
+                    </ion-select>
+                </ion-item>
+                <ion-button expand="full" id="btnRegistro">Registro</ion-button>
+            </ion-content>
+        </page-registro>
+
+        <!-- LOGUEAR USUARIO  -->
+
+        <page-login class="ion-page" id="pantalla-login">
+            <ion-header>
+                <ion-toolbar>
+                    <ion-buttons slot="start">
+                        <ion-menu-button></ion-menu-button>
+                    </ion-buttons>
+                    <ion-title>Login</ion-title>
+                </ion-toolbar>
+            </ion-header>
+            <ion-content>
+                <ion-list>
+                    <ion-item>
+                        <ion-input value="movielist" id="txtLoginUsuario" label="Usuario" label-placement="floating"
+                            placeholder="ingrese su usuario"></ion-input>
+                    </ion-item>
+                    <ion-item>
+                        <ion-input type="password" value="movielist" id="txtLoginPassword" label="Password"
+                            label-placement="floating" placeholder="ingrese su password"></ion-input>
+                    </ion-item>
+                    <ion-button expand="full" id="btnLogin">LOGIN</ion-button>
+                </ion-list>
+            </ion-content>
+        </page-login>
+
+
+        <!-- AGREGAR PELICULA  -->
+
+        <page-agregarPelicula class="ion-page" id="pantalla-agregarPelicula">
+            <ion-header>
+                <ion-toolbar color="primary">
+                    <ion-buttons slot="start">
+                        <ion-menu-button></ion-menu-button>
+                    </ion-buttons>
+                    <ion-title>Nueva Película</ion-title>
+                </ion-toolbar>
+            </ion-header>
+            <ion-content class="ion-padding">
+                <ion-list>
+                    <ion-item>
+                        <ion-input id="txtNombrePeli" label="Nombre de la película"
+                            label-placement="floating"></ion-input>
+                    </ion-item>
+                    <ion-item>
+                        <ion-input type="date" id="txtFechaPeli" label="Fecha de visualización"
+                            label-placement="floating"></ion-input>
+                    </ion-item>
+                    <ion-item>
+                        <ion-select label="Categoria" label-placement="floating" id="selCategoria">
+                            <ion-select-option value="">Seleccione Categoría</ion-select-option>
+                        </ion-select>
+                    </ion-item>
+                    <ion-item>
+                        <ion-input id="txtComentario" label="Comentario de la película"
+                            label-placement="floating"></ion-input>
+                    </ion-item>
+                </ion-list>
+
+                <ion-button expand="full" id="btnAltaPelicula" class="ion-margin-top">
+                    Registrar Película
+                </ion-button>
+            </ion-content>
+        </page-agregarPelicula>
+
+        <!-- LISTAR PELICULA  -->
+
+        <page-listarPelicula class="ion-page" id="pantalla-listarPelicula">
+            <ion-header>
+                <ion-toolbar>
+                    <ion-buttons slot="start">
+                        <ion-menu-button></ion-menu-button>
+                    </ion-buttons>
+                    <ion-title>Listado de Películas</ion-title>
+                </ion-toolbar>
+            </ion-header>
+
+            <ion-content>
+                <ion-item>
+                    <ion-select id="selFiltroFecha" label="Filtrar por:" value="todas">
+                        <ion-select-option value="todas">Todas</ion-select-option>
+                        <ion-select-option value="mes">Último mes</ion-select-option>
+                        <ion-select-option value="semana">Última semana</ion-select-option>
+                    </ion-select>
+                </ion-item>
+
+                <ion-div id="lista-pelicula"></ion-div>
+                <div style="height: 50px;"></div>
+            </ion-content>
+        </page-listarPelicula>
+
+        <!-- ESTADISTICAS  -->
+
+        <page-estadisticas class="ion-page" id="pantalla-estadisticas">
+            <ion-header>
+                <ion-toolbar color="primary">
+                    <ion-buttons slot="start">
+                        <ion-menu-button></ion-menu-button>
+                    </ion-buttons>
+                    <ion-title>Estadisticas</ion-title>
+                </ion-toolbar>
+            </ion-header>
+            <ion-content class="ion-padding">
+                <h2>Películas por Categoría</h2>
+                <div id="contenedor-stats-categorias"></div> 
+                <h2>Porcentaje por Edad</h2>
+                <div id="contenedor-stats-edad"></div> 
+            </ion-content>
+        </page-estadisticas>
+
+        <!-- MAPA -->
+
+        <page-MapaUsuario class="ion-page" id="pantalla-mapa">
+            <ion-header>
+                <ion-toolbar>
+                    <ion-buttons slot="start">
+                        <ion-menu-button></ion-menu-button>
+                    </ion-buttons>
+                    <ion-title>Mapa</ion-title>
+                </ion-toolbar>
+            </ion-header>
+
+            <ion-content>
+                <div id="map"></div>
+            </ion-content>
+        </page-MapaUsuario>
+
+    </ion-app>
+    <script src="js/codigo.js"></script>
+</body>
+
+</html>
